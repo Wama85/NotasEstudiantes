@@ -120,13 +120,14 @@ fun exportarYCompartirNotas(dbHelper: DBHelper, context: Context) {
     val file = File(context.cacheDir, "NotasExportadas.csv")
 
     file.bufferedWriter().use { out ->
-        out.write("Nombre,Modulo,Practica,Nota\n")
+        out.write("IdUsuario,Nombre,Modulo,Practica,Nota\n")
         while (cursor.moveToNext()) {
-            val nombre = cursor.getString(0)
-            val modulo = cursor.getString(1)
-            val practica = cursor.getInt(2)
-            val nota = cursor.getInt(3)
-            out.write("$nombre,$modulo,$practica,$nota\n")
+            val id = cursor.getInt(0)
+            val nombre = cursor.getString(1)
+            val modulo = cursor.getString(2)
+            val practica = cursor.getInt(3)
+            val nota = cursor.getInt(4)
+            out.write("$id,$nombre,$modulo,$practica,$nota\n")
         }
     }
     cursor.close()

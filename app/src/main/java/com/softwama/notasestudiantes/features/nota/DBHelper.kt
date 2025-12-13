@@ -51,7 +51,7 @@ class DBHelper(context: Context) :
 
     fun obtenerNotas(): Cursor {
         val db = readableDatabase
-        return db.rawQuery("SELECT nombre, modulo, practica, nota FROM Notas", null)
+        return db.rawQuery("SELECT idUsuario,nombre, modulo, practica, nota FROM Notas", null)
     }
     fun limpiarNotas() {
         val db = writableDatabase
